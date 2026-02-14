@@ -1,0 +1,35 @@
+<div class="text-center py-16">
+  <h1 class="text-5xl font-bold text-gray-800 mb-4">💡 Rails Girls App</h1>
+  <p class="text-xl text-gray-600 mb-8">
+    Share your ideas with the world!<br>
+    Post ideas, upload images, and get feedback through comments.
+  </p>
+  <div class="flex justify-center gap-4">
+    <%= link_to "Browse Ideas", ideas_path, class: "bg-rose-500 hover:bg-rose-600 text-white font-semibold py-3 px-8 rounded-lg shadow transition" %>
+    <%= link_to "Post New Idea", new_idea_path, class: "bg-white hover:bg-gray-50 text-rose-500 font-semibold py-3 px-8 rounded-lg shadow border border-rose-300 transition" %>
+  </div>
+</div>
+
+<% if Idea.any? %>
+  <div class="mt-12">
+    <h2 class="text-2xl font-bold text-gray-700 mb-6">Recent Ideas</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <% Idea.order(created_at: :desc).limit(6).each do |idea| %>
+        <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition overflow-hidden">
+          <% if idea.picture.attached? %>
+            <%= image_tag idea.picture.variant(resize_to_fill: [400, 250]), class: "w-full h-48 object-cover" %>
+          <% else %>
+            <div class="w-full h-48 bg-gradient-to-br from-rose-100 to-pink-100 flex items-center justify-center">
+              <span class="text-6xl">💡</span>
+            </div>
+          <% end %>
+          <div class="p-4">
+            <h3 class="text-lg font-bold text-gray-800"><%= idea.name %></h3>
+            <p class="text-gray-600 mt-1 line-clamp-2"><%= idea.description %></p>
+            <%= link_to "View →", idea_path(idea), class: "inline-block mt-3 text-rose-500 hover:text-rose-600 font-medium" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% end %>

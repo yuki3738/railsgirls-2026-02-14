@@ -1,0 +1,33 @@
+<div class="max-w-3xl mx-auto">
+  <div class="bg-white rounded-xl shadow-md overflow-hidden">
+    <% if @idea.picture.attached? %>
+      <%= image_tag @idea.picture.variant(resize_to_limit: [800, 600]), class: "w-full max-h-96 object-cover" %>
+    <% end %>
+
+    <div class="p-8">
+      <h1 class="text-3xl font-bold text-gray-800"><%= @idea.name %></h1>
+      <p class="text-gray-600 mt-4 text-lg leading-relaxed whitespace-pre-wrap"><%= @idea.description %></p>
+
+      <div class="mt-6 flex gap-3">
+        <%= link_to "Edit", edit_idea_path(@idea), class: "bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-2 px-4 rounded-lg transition" %>
+        <%= button_to "Delete", idea_path(@idea), method: :delete, data: { turbo_confirm: "Are you sure?" }, class: "bg-red-100 hover:bg-red-200 text-red-700 font-medium py-2 px-4 rounded-lg transition" %>
+        <%= link_to "← Back to Ideas", ideas_path, class: "text-rose-500 hover:text-rose-600 font-medium py-2" %>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-8 bg-white rounded-xl shadow-md p-8">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6">Comments</h2>
+
+    <% if @idea.comments.any? %>
+      <div class="space-y-4 mb-8">
+        <%= render @idea.comments.order(created_at: :desc) %>
+      </div>
+    <% else %>
+      <p class="text-gray-400 mb-8">No comments yet. Be the first to comment!</p>
+    <% end %>
+
+    <h3 class="text-lg font-semibold text-gray-700 mb-4">Leave a Comment</h3>
+    <%= render "comments/form", idea: @idea %>
+  </div>
+</div>

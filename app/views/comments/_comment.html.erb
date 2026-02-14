@@ -1,0 +1,10 @@
+<div class="bg-gray-50 rounded-lg p-4" id="<%= dom_id(comment) %>">
+  <div class="flex justify-between items-start">
+    <div>
+      <span class="font-semibold text-gray-800"><%= comment.user_name %></span>
+      <span class="text-gray-400 text-sm ml-2"><%= time_ago_in_words(comment.created_at) %> ago</span>
+    </div>
+    <%= button_to "Delete", idea_comment_path(comment.idea, comment), method: :delete, data: { turbo_confirm: "Are you sure?" }, class: "text-red-400 hover:text-red-600 text-sm transition" %>
+  </div>
+  <p class="text-gray-600 mt-2 whitespace-pre-wrap"><%= comment.body %></p>
+</div>
